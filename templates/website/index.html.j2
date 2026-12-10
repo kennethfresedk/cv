@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="{{ cv.lang }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ cv.name }} - CV</title>
+    <meta name="description" content="{{ cv.name }} – {{ cv.title }}">
+    <link rel="stylesheet" href="site.css" media="screen">
+    <link rel="stylesheet" href="print.css" media="print">
+</head>
+<body>
+<div class="site">
+    <header class="hero">
+        <div class="wrap hero-inner">
+            <img class="photo" src="{{ cv.photo }}" alt="{{ cv.name }}">
+            <div class="id">
+                <h1>{{ cv.name }}</h1>
+                <div class="title">{{ cv.title }}</div>
+                <div class="tagline">{{ cv.tagline }}</div>
+                <div class="actions">
+                    <a class="btn primary" href="cv.pdf">Download PDF</a>
+                    <a class="btn" href="{{ cv.contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
+                </div>
+            </div>
+            <ul class="contact">
+                <li>{{ cv.contact.address }}</li>
+                <li><a href="tel:{{ cv.contact.phone | replace(' ', '') }}">{{ cv.contact.phone }}</a></li>
+                <li><a href="mailto:{{ cv.contact.email }}">{{ cv.contact.email }}</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <div class="wrap layout">
+        <main>
+            <section>
+                <h2>Summary</h2>
+                {{ cv.summary | safe }}
+            </section>
+
+            <section>
+                <h2>Experience</h2>
+                {% for job in cv.experience %}
+                <article class="job">
+                    <h3>{{ job.role }} <span class="company">· {{ job.company }}</span> <span class="period">{{ job.period }}</span></h3>
+                    <ul>
+                        {% for item in job.bullets %}<li>{{ item | safe }}</li>
+                        {% endfor %}
+                    </ul>
+                </article>
+                {% endfor %}
+            </section>
+
+            <section>
+                <h2>Selected Engineering Projects</h2>
+                <div class="projects">
+                    {% for p in cv.projects %}
+                    <div class="project">
+                        <small>{{ "%02d" | format(p.order) }} | {{ p.label | upper }}</small>
+                        <b>{{ p.title }}</b>
+                        {{ p.description | safe }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </main>
+
+        <aside>
+            <section>
+                <h2>Skill Highlights</h2>
+                {% for skill in cv.skills %}
+                <div class="skill"><b>{{ skill.name }}</b>{{ skill.entries | join(" · ") }}</div>
+                {% endfor %}
+            </section>
+            <section>
+                <h2>Education</h2>
+                {% set degree = cv.education.degree.split(": ") %}
+                <div class="skill"><b>{{ degree[0] }}</b>{{ degree[1] }}, {{ cv.education.year }}<br>{{ cv.education.institution }}</div>
+            </section>
+            <section>
+                <h2>Certifications</h2>
+                {% for group in cv.certifications %}
+                <div class="skill"><b>{{ group.issuer }}</b>{% for name in group.names %}{{ name }}<br>{% endfor %}</div>
+                {% endfor %}
+            </section>
+        </aside>
+    </div>
+
+    <footer class="wrap site-footer">{{ cv.name }} · {{ cv.title }}</footer>
+</div>
+
+{# Printing the site (and the PDF build) uses the one-page layout in print.css #}
+<div class="print-only">
+{% include "pdf/cv-page.html.j2" %}
+</div>
+</body>
+</html>

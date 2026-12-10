@@ -1,0 +1,89 @@
+<div class="page">
+    <header class="band">
+        <div class="id">
+            <h1>{{ cv.name }}</h1>
+            <div class="title">{{ cv.title }}</div>
+            <div class="tagline">{{ cv.tagline }}</div>
+        </div>
+        <svg class="graphic" viewBox="0 0 185 115" fill="none" stroke="#7fc4c8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M30 52h62a13 13 0 0 0 2-25 19 19 0 0 0-35-5 14 14 0 0 0-22 11 10 10 0 0 0-7 19z" stroke="#7fc4c8"/>
+            <path d="M13 92 87 28l78 64M13 92l74 12 78-12M87 28l74-3" stroke="#23939a"/>
+            <g fill="#14283f" stroke="#7fc4c8">
+                <circle cx="87" cy="28" r="17"/><circle cx="161" cy="25" r="12"/>
+                <circle cx="13" cy="92" r="12"/><circle cx="87" cy="104" r="10"/><circle cx="165" cy="92" r="13"/>
+            </g>
+            <g fill="#23939a" stroke="none">
+                <circle cx="87" cy="28" r="4"/><circle cx="161" cy="25" r="3.5"/>
+                <circle cx="13" cy="92" r="3.5"/><circle cx="87" cy="104" r="3.5"/><circle cx="165" cy="92" r="4"/>
+            </g>
+        </svg>
+        <div class="contact">
+            <div>{{ cv.contact.address }}</div>
+            <div>{{ cv.contact.phone }}</div>
+            <div>{{ cv.contact.email }}</div>
+            <div>{{ cv.contact.linkedin | replace("https://", "") | trim("/") }}</div>
+            <div>{{ cv.contact.website | replace("https://", "") }}</div>
+        </div>
+    </header>
+
+    <div class="columns">
+        <div class="left">
+            <section>
+                <h2>Profile</h2>
+                <p>{{ cv.pdf_summary }}</p>
+            </section>
+            <section>
+                <h2>Professional Experience</h2>
+                {% for job in cv.experience %}
+                <h3>{{ job.role }} – {{ job.company }} <span>| {{ job.period | replace(" - ", "–") | replace("-", "–") }}</span></h3>
+                <ul>
+                    {% for item in job.pdf_bullets %}<li>{{ item | safe }}</li>
+                    {% endfor %}
+                </ul>
+                {% endfor %}
+            </section>
+            <section class="stack">
+                <h2>Engineering across the stack</h2>
+                <div class="nodes">
+                    {% for s in cv.stack %}
+                    <div class="node"><i></i><b>{{ s.name }}</b><span>{{ s.detail }}</span></div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+        <div class="right">
+            <section>
+                <h2>Skill Highlights</h2>
+                {% for skill in cv.skills %}
+                <div class="skill"><b>{{ skill.name }}</b>{{ skill.entries | join(" · ") }}</div>
+                {% endfor %}
+            </section>
+            <section>
+                <h2>Education</h2>
+                {% set degree = cv.education.degree.split(": ") %}
+                <div class="skill"><b>{{ degree[0] }}</b>{{ degree[1] }}, {{ cv.education.year }}<br>{{ cv.education.institution }}</div>
+            </section>
+            <section>
+                <h2>Certifications</h2>
+                {% for group in cv.certifications %}
+                <div class="skill"><b>{{ group.issuer }}</b>{% for name in group.names %}{{ name }}<br>{% endfor %}</div>
+                {% endfor %}
+            </section>
+        </div>
+    </div>
+
+    <section class="projects">
+        <h2>Selected Engineering Projects</h2>
+        <div class="cards">
+            {% for p in cv.projects %}
+            <div class="project">
+                <small>{{ "%02d" | format(p.order) }} | {{ p.label | upper }}</small>
+                <b>{{ p.title }}</b>
+                {{ p.description | safe }}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer><span>{{ cv.name | upper }} &nbsp;|&nbsp; {{ cv.title | upper }}</span><span>CV</span></footer>
+</div>

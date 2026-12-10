@@ -1,0 +1,2 @@
+- Microsoft Certified: Azure Fundamentals (2020)
+- Microsoft Certified: Identity and Access Administrator Associate SC-300 (2025)
