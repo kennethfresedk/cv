@@ -1,0 +1,18 @@
+name: Kenneth Frese
+title: Cloud & Platform Engineer
+tagline: Cloud architecture • Platform engineering • DevOps • Security
+lang: en
+photo: KennethFreseProfile.jpg
+contact:
+  address: Roskilde, Denmark
+  phone: "+45 27202045"
+  email: mail@kennethfrese.dk
+  linkedin: https://linkedin.com/in/kennethfrese/
+  website: https://cv.kennethfrese.dk
+
+# PDF only: the "Engineering across the stack" strip
+stack:
+  - {name: Cloud, detail: Architecture}
+  - {name: Build, detail: Automation}
+  - {name: Secure, detail: Governance}
+  - {name: Operate, detail: Reliability}

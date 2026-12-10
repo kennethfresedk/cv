@@ -1,0 +1,8 @@
+- Cloud & Hybrid Infrastructure (Azure, Entra ID, Azure CAF, SharePoint, On-premises)
+- Development & DevOps (CI/CD, C#, PowerShell, Azure DevOps)
+- Platform Engineering & Automation (Infrastructure as Code, Bicep, Terraform, Ansible)
+- Cloud Architecture & Governance (Landing Zones, Azure Policy, Security by Design)
+- Monitoring & Operations (Azure Monitor, Log Analytics, Application Insights, Alerting)
+- Integration & Messaging (Azure API Management, Service Bus, REST APIs)
+- Networking & Infrastructure (VPN, BGP, Firewalling, IoT, Docker)
+- IT Strategies & Architecture (Network, Cloud, Infrastructure, Development)
