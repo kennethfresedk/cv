@@ -1,3 +1,4 @@
+<style>@page { @bottom-left { content: "{{ (cv.name ~ "  |  " ~ cv.title) | upper | safe }}"; } }</style>
 <div class="page">
     <header class="band">
         <div class="id">
@@ -26,32 +27,8 @@
         </div>
     </header>
 
-    <div class="columns">
-        <div class="left">
-            <section>
-                <h2>Profile</h2>
-                <p>{{ cv.pdf_summary }}</p>
-            </section>
-            <section>
-                <h2>Professional Experience</h2>
-                {% for job in cv.experience %}
-                <h3>{{ job.role }} – {{ job.company }} <span>| {{ job.period | replace(" - ", "–") | replace("-", "–") }}</span></h3>
-                <ul>
-                    {% for item in job.pdf_bullets %}<li>{{ item | safe }}</li>
-                    {% endfor %}
-                </ul>
-                {% endfor %}
-            </section>
-            <section class="stack">
-                <h2>Engineering across the stack</h2>
-                <div class="nodes">
-                    {% for s in cv.stack %}
-                    <div class="node"><i></i><b>{{ s.name }}</b><span>{{ s.detail }}</span></div>
-                    {% endfor %}
-                </div>
-            </section>
-        </div>
-        <div class="right">
+    <div class="body">
+        <aside class="right">
             <section>
                 <h2>Skill Highlights</h2>
                 {% for skill in cv.skills %}
@@ -69,21 +46,44 @@
                 <div class="skill"><b>{{ group.issuer }}</b>{% for name in group.names %}{{ name }}<br>{% endfor %}</div>
                 {% endfor %}
             </section>
-        </div>
-    </div>
+        </aside>
 
-    <section class="projects">
-        <h2>Selected Engineering Projects</h2>
-        <div class="cards">
-            {% for p in cv.projects %}
-            <div class="project">
-                <small>{{ "%02d" | format(p.order) }} | {{ p.label | upper }}</small>
-                <b>{{ p.title }}</b>
-                {{ p.description | safe }}
+        <section>
+            <h2>Profile</h2>
+            {{ cv.summary | safe }}
+        </section>
+        <section>
+            <h2>Professional Experience</h2>
+            {% for job in cv.experience %}
+            <div class="job">
+            <h3>{{ job.role }} – {{ job.company }} <span>| {{ job.period | replace(" - ", "–") | replace("-", "–") }}</span></h3>
+            <ul>
+                {% for item in job.bullets %}<li>{{ item | safe }}</li>
+                {% endfor %}
+            </ul>
             </div>
             {% endfor %}
-        </div>
-    </section>
+        </section>
+        <section class="projects">
+            <h2>Selected Engineering Projects</h2>
+            <div class="cards">
+                {% for p in cv.projects %}
+                <div class="project">
+                    <small>{{ "%02d" | format(p.order) }} | {{ p.label | upper }}</small>
+                    <b>{{ p.title }}</b>
+                    {{ p.description | safe }}
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        <section class="stack">
+            <h2>Engineering across the stack</h2>
+            <div class="nodes">
+                {% for s in cv.stack %}
+                <div class="node"><i></i><b>{{ s.name }}</b><span>{{ s.detail }}</span></div>
+                {% endfor %}
+            </div>
+        </section>
+    </div>
 
-    <footer><span>{{ cv.name | upper }} &nbsp;|&nbsp; {{ cv.title | upper }}</span><span>CV</span></footer>
 </div>
