@@ -18,7 +18,7 @@
                 <div class="title">{{ cv.title }}</div>
                 <div class="tagline">{{ cv.tagline }}</div>
                 <div class="actions">
-                    <a class="btn primary" href="cv.pdf">Download PDF</a>
+                    <a class="btn primary" href="cv.pdf" download="{{ cv.name }} CV.pdf">Download PDF</a>
                     <a class="btn" href="{{ cv.contact.linkedin }}" target="_blank" rel="noopener">LinkedIn</a>
                 </div>
             </div>
