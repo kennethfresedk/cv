@@ -1,4 +1,1 @@
----
-pdf: Versatile IT engineer with broad experience across cloud and hybrid infrastructure, platform engineering, DevOps, security and systems integration. Comfortable taking solutions from architecture and design through implementation, automation and operations, and adapting to different technologies to solve complex technical challenges.
----
-Experienced IT engineer with expertise in development, operations, and IT security. Well-versed in Azure cloud transformations and Microsoft cloud technologies.
+Experienced IT engineer with a broad background in cloud and hybrid infrastructure, platform engineering, IT operations, DevOps and security. Combines hands-on technical expertise with experience in infrastructure transformation, operational management and enterprise architecture. Well-versed in Azure cloud transformations and Microsoft cloud technologies.

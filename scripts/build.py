@@ -69,7 +69,7 @@ def certifications(path):
 
 def load_cv():
     config = yaml.safe_load((ROOT / "config.yml").read_text(encoding="utf-8"))
-    summary_meta, summary = read_markdown(CONTENT / "summary.md")
+    _, summary = read_markdown(CONTENT / "summary.md")
     education, _ = read_markdown(CONTENT / "education.md")
 
     experience = []
@@ -78,9 +78,7 @@ def load_cv():
         for key in ("company", "role", "period", "order"):
             if key not in meta:
                 sys.exit(f"{path.name}: missing '{key}' in front matter")
-        web = bullets(path)
-        pdf = [inline(b) for b in meta.pop("pdf_bullets", [])] or web
-        experience.append({**meta, "bullets": web, "pdf_bullets": pdf})
+        experience.append({**meta, "bullets": bullets(path)})
     experience.sort(key=lambda e: e["order"])
 
     projects = []
@@ -92,7 +90,6 @@ def load_cv():
     cv = {
         **config,
         "summary": md(summary),
-        "pdf_summary": summary_meta.get("pdf") or summary.strip(),
         "skills": skills(CONTENT / "skills.md"),
         "projects": projects,
         "experience": experience,
@@ -125,9 +122,6 @@ def build_pdf(html_path, pdf_path):
         check=True,
         capture_output=True,
     )
-    pages = len(re.findall(rb"/Type\s*/Page\b", pdf_path.read_bytes()))
-    if pages != 1:
-        sys.exit(f"cv.pdf is {pages} pages; the standard CV must fit on one A4 page")
 
 
 def main():

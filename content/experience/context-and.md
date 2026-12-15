@@ -3,14 +3,6 @@ company: Context&
 role: Managing Specialist
 period: 2025-2026
 order: 1
-pdf_bullets:
-  - "Built a PowerShell-based framework to assess, test and report on Azure security standards across multiple customer environments."
-  - "Designed an Azure Container Apps solution using NGINX for domain redirects and in-transit URL rewriting."
-  - "Owned the architecture and implementation of an eight-VM on-premises enterprise platform spanning identity, DevOps, databases, analytics and web services, with security and reliability as core principles."
-  - "Designed enterprise infrastructure deployments using Bicep and Terraform, and worked with Azure CAF, landing-zone concepts and governance."
-  - "Implemented an Azure AI Foundry platform for AI-assisted customer service, covering IaC, pipeline-based model deployment, API integration and model benchmarking."
-  - "Assessed and designed a centralized Azure API Management solution for a large enterprise customer, including Bicep-based infrastructure implementation."
-  - "Worked with Azure monitoring and operations, including Azure Monitor, Log Analytics and Application Insights; automated Linux configuration with Ansible."
 ---
 
 - Designed and developed a security assessment framework for evaluating, testing and reporting on cloud security standards across multiple customer environments.
