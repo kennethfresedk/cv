@@ -28,29 +28,17 @@
     </header>
 
     <div class="body">
-        <aside class="right">
-            <section>
-                <h2>Skill Highlights</h2>
-                {% for skill in cv.skills %}
-                <div class="skill"><b>{{ skill.name }}</b>{{ skill.entries | join(" · ") }}</div>
-                {% endfor %}
-            </section>
-            <section>
-                <h2>Education</h2>
-                {% set degree = cv.education.degree.split(": ") %}
-                <div class="skill"><b>{{ degree[0] }}</b>{{ degree[1] }}, {{ cv.education.year }}<br>{{ cv.education.institution }}</div>
-            </section>
-            <section>
-                <h2>Certifications</h2>
-                {% for group in cv.certifications %}
-                <div class="skill"><b>{{ group.issuer }}</b>{% for name in group.names %}{{ name }}<br>{% endfor %}</div>
-                {% endfor %}
-            </section>
-        </aside>
-
         <section>
             <h2>Profile</h2>
             {{ cv.summary | safe }}
+        </section>
+        <section>
+            <h2>Skill Highlights</h2>
+            <div class="skills">
+                {% for skill in cv.skills %}
+                <div class="skill"><b>{{ skill.name }}</b>{{ skill.entries | join(" · ") }}</div>
+                {% endfor %}
+            </div>
         </section>
         <section>
             <h2>Professional Experience</h2>
@@ -76,6 +64,19 @@
                 {% endfor %}
             </div>
         </section>
+        <div class="credentials">
+            <section>
+                <h2>Education</h2>
+                {% set degree = cv.education.degree.split(": ") %}
+                <div class="skill"><b>{{ degree[0] }}</b>{{ degree[1] }}, {{ cv.education.year }}<br>{{ cv.education.institution }}</div>
+            </section>
+            <section>
+                <h2>Certifications</h2>
+                {% for group in cv.certifications %}
+                <div class="skill"><b>{{ group.issuer }}</b>{% for name in group.names %}{{ name }}<br>{% endfor %}</div>
+                {% endfor %}
+            </section>
+        </div>
         <section class="stack">
             <h2>Engineering across the stack</h2>
             <div class="nodes">

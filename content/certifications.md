@@ -1,2 +1,4 @@
 - Microsoft Certified: Azure Fundamentals (2020)
-- Microsoft Certified: Identity and Access Administrator Associate SC-300 (2025)
+- Microsoft Certified: Identity and Access Administrator Associate SC-300 (2025, expired Jan 2026)
+- Microsoft Certified: Azure Administrator Associate AZ-104 (2025, expired May 2026)
+- Rigspolitiet: Security clearance level of Secret

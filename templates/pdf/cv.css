@@ -55,12 +55,11 @@ h1 { margin: 0; font-size: 27pt; line-height: 1.1; font-weight: 700; letter-spac
 .graphic { width: 34mm; opacity: .75; }
 .contact { text-align: right; font-size: 8pt; line-height: 1.5; color: #e4ebf1; }
 
-/* Body: the sidebar floats right on the first page and the main text wraps around it,
-   so later pages use the full width. Whitespace separates the columns, no panels. */
+/* Body: full-width sections that flow across pages; whitespace separates columns, no panels. */
 .body { margin: 6mm 6mm 0; }
-.body::after { content: ""; display: block; clear: both; }
-.right { float: right; width: 56mm; margin: 0 0 4mm 12mm; }
-.right section:last-child { margin-bottom: 0; }
+.skills { columns: 2; column-gap: 12mm; }
+.skills .skill { break-inside: avoid; }
+.credentials { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12mm; margin-top: 4mm; break-inside: avoid; }
 
 h2 {
     margin: 0 0 2.5mm;
@@ -71,7 +70,6 @@ h2 {
     text-transform: uppercase;
     color: var(--navy);
     border-bottom: .25mm solid var(--teal);
-    display: flow-root; /* keeps the rule beside the floated sidebar, not under it */
     break-after: avoid;
 }
 section { margin-bottom: 3.5mm; }
@@ -85,6 +83,7 @@ li::before { content: ""; position: absolute; left: -3mm; top: 1.4mm; width: 1mm
 
 .skill { margin-bottom: 2mm; overflow-wrap: anywhere; }
 .skill b { display: block; color: var(--navy); }
+
 
 /* Stack strip: nodes on a hairline */
 .stack { margin-top: 4mm; margin-bottom: 0; break-inside: avoid; }
@@ -102,13 +101,12 @@ li::before { content: ""; position: absolute; left: -3mm; top: 1.4mm; width: 1mm
 .node span { font-size: 6.8pt; color: var(--muted); }
 
 /* Projects: three open columns */
-.projects { margin-top: 4mm; }
+.projects { margin-top: 4mm; break-inside: avoid; }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; }
 .project { padding-top: 0; break-inside: avoid; }
 .project small { display: block; font-size: 6.6pt; font-weight: 700; letter-spacing: .1em; color: var(--teal); }
 .project b { display: block; margin: 1mm 0; font-size: 9.2pt; color: var(--navy); }
 
-.job { display: flow-root; } /* a job stays on one side of the sidebar instead of re-wrapping mid-list */
 
 /* The website shares this print stylesheet: hide the on-screen site when printing. */
 .site { display: none; }
